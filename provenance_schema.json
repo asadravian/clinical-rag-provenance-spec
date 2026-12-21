@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/clinical-rag-provenance.v1.json",
+  "title": "ClinicalRAGProvenanceResponse",
+  "description": "Deterministic span-level provenance contract for clinical RAG outputs with fail-closed abstention support.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "response_id",
+    "generated_at",
+    "corpus_version",
+    "retrieval_policy",
+    "claims",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "response_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "corpus_version": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "retrieval_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fail_closed",
+        "require_exact_offsets",
+        "allow_superseded_docs",
+        "min_entailment_score"
+      ],
+      "properties": {
+        "fail_closed": {
+          "type": "boolean"
+        },
+        "require_exact_offsets": {
+          "type": "boolean"
+        },
+        "allow_superseded_docs": {
+          "type": "boolean"
+        },
+        "min_entailment_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/AtomicClaim"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_claims",
+        "verified_claims",
+        "abstained_claims",
+        "blocked_claims",
+        "unsupported_claim_leakage_rate"
+      ],
+      "properties": {
+        "total_claims": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified_claims": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "abstained_claims": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blocked_claims": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsupported_claim_leakage_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  },
+  "$defs": {
+    "AtomicClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "text",
+        "status",
+        "citations"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "pattern": "^c[0-9]+$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "abstained",
+            "blocked_for_review"
+          ]
+        },
+        "abstention_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "no_matching_span",
+            "entailment_below_threshold",
+            "superseded_source",
+            "ambiguous_compound_claim",
+            "scope_mismatch"
+          ]
+        },
+        "entailment_score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SpanCitation"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "citations": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "abstained"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "abstention_reason"
+            ],
+            "properties": {
+              "abstention_reason": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SpanCitation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "doc_id",
+        "doc_sha256",
+        "doc_version",
+        "effective_date",
+        "section_path",
+        "char_start",
+        "char_end",
+        "exact_quote"
+      ],
+      "properties": {
+        "doc_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "doc_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "doc_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effective_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "section_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "char_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "char_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "exact_quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

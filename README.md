@@ -1,0 +1,31 @@
+# Clinical RAG Provenance Spec (`v1.0.0`)
+
+A minimal, fail-closed specification for span-level provenance in clinical Retrieval-Augmented Generation (RAG) systems. Companion repository to the Medium essay *Deterministic Provenance in Clinical RAG: Why Citation Spans Beat Vibes*.
+
+## Repository Contents
+
+- `provenance_schema.json` — JSON Schema (Draft 2020-12) contract requiring atomic claims, pinned corpus versions, and verifiable character spans (or explicit abstention metadata).
+- `failure_taxonomy.md` — Catalog of six grounding failure modes (`FT-01` through `FT-06`) with synthetic before/after cases and fail-closed gates.
+- `eval_checklist.md` — 10-point procurement, engineering, and clinical-safety audit checklist.
+- `CITATION.cff` — Citation metadata for academic, policy, and engineering references.
+
+## Quick Start
+
+1. Validate a candidate pipeline response against `provenance_schema.json` using any Draft 2020-12 validator (e.g., `ajv` in Node or `jsonschema` in Python).
+2. Enforce `fail_closed: true` and `require_exact_offsets: true` in CI/eval harnesses before allowing `verified` status on clinical claims.
+3. Map incidents during red-teaming or shadow pilots to `failure_taxonomy.md` IDs to track regression fixes.
+
+## Scope & Safety Notice
+
+All examples in this repository are **synthetic illustrative cases** for specification testing and red-teaming. This specification is not medical advice, does not replace clinical governance or regulatory clearance, and should be validated with qualified clinicians and compliance leads prior to any patient-facing pilot.
+
+## Contributing & Peer Critique
+
+Open an issue with:
+- Edge cases not covered by `FT-01`–`FT-06` (include whether the example is synthetic or de-identified).
+- Schema validation gaps for multi-modal tables, lab ranges, or localized guidelines.
+- Benchmark telemetry from shadow evaluations.
+
+## License
+
+MIT License (update if your organization requires Apache-2.0 or dual licensing).

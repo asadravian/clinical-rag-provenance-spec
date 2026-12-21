@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you reference this specification or failure taxonomy, please cite it as below."
+title: "Clinical RAG Provenance Spec"
+version: 1.0.0
+date-released: 2026-12-21
+license: MIT
+abstract: "A fail-closed JSON Schema contract, grounding failure taxonomy, and 10-point evaluation checklist for span-level provenance in clinical RAG pipelines."
+authors:
+  - family-names: "Asadullah"
+    given-names: "Muhammad"
+repository-code: "https://github.com/asadravian/clinical-rag-provenance-spec"
+keywords:
+  - health informatics
+  - retrieval-augmented generation
+  - clinical AI governance
+  - provenance
+  - responsible AI
