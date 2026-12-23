@@ -1,0 +1,210 @@
+{
+  "suite": "synthetic-contract-v0.1",
+  "schema_version": "1.0.0",
+  "passed": 30,
+  "total": 30,
+  "results": [
+    {
+      "case": "valid_unicode_span",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true
+    },
+    {
+      "case": "valid_abstention",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true
+    },
+    {
+      "case": "valid_blocked",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true
+    },
+    {
+      "case": "missing_response_id",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
+      "case": "invalid_uuid",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
+      "case": "invalid_timestamp",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
+      "case": "unknown_status",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
+      "case": "no_verified_citation",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
+      "case": "abstention_without_reason",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
+      "case": "negative_offset",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
+      "case": "invalid_hash_format",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
+      "case": "bad_policy_range",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
+      "case": "fail_open",
+      "expected": "policy",
+      "actual": "policy",
+      "pass": true
+    },
+    {
+      "case": "loose_offsets",
+      "expected": "policy",
+      "actual": "policy",
+      "pass": true
+    },
+    {
+      "case": "allow_stale",
+      "expected": "policy",
+      "actual": "policy",
+      "pass": true
+    },
+    {
+      "case": "wrong_corpus_pin",
+      "expected": "corpus_pin",
+      "actual": "corpus_pin",
+      "pass": true
+    },
+    {
+      "case": "duplicate_claim",
+      "expected": "duplicate_claim",
+      "actual": "duplicate_claim",
+      "pass": true
+    },
+    {
+      "case": "inconsistent_summary",
+      "expected": "summary",
+      "actual": "summary",
+      "pass": true
+    },
+    {
+      "case": "below_score_threshold",
+      "expected": "score",
+      "actual": "score",
+      "pass": true
+    },
+    {
+      "case": "missing_score",
+      "expected": "score",
+      "actual": "score",
+      "pass": true
+    },
+    {
+      "case": "verified_with_abstention_reason",
+      "expected": "contradictory_status",
+      "actual": "contradictory_status",
+      "pass": true
+    },
+    {
+      "case": "unknown_document",
+      "expected": "unknown_doc",
+      "actual": "unknown_doc",
+      "pass": true
+    },
+    {
+      "case": "stale_version_FT04",
+      "expected": "doc_metadata",
+      "actual": "doc_metadata",
+      "pass": true
+    },
+    {
+      "case": "wrong_hash_FT04",
+      "expected": "doc_metadata",
+      "actual": "doc_metadata",
+      "pass": true
+    },
+    {
+      "case": "wrong_section",
+      "expected": "doc_metadata",
+      "actual": "doc_metadata",
+      "pass": true
+    },
+    {
+      "case": "wrong_effective_date",
+      "expected": "doc_metadata",
+      "actual": "doc_metadata",
+      "pass": true
+    },
+    {
+      "case": "out_of_bounds_FT05",
+      "expected": "offset_bounds",
+      "actual": "offset_bounds",
+      "pass": true
+    },
+    {
+      "case": "reversed_span_FT05",
+      "expected": "offset_bounds",
+      "actual": "offset_bounds",
+      "pass": true
+    },
+    {
+      "case": "fabricated_quote_FT05",
+      "expected": "quote_mismatch",
+      "actual": "quote_mismatch",
+      "pass": true
+    },
+    {
+      "case": "off_by_one_FT05",
+      "expected": "quote_mismatch",
+      "actual": "quote_mismatch",
+      "pass": true
+    }
+  ],
+  "semantic_limitation_probes": [
+    {
+      "case": "FT01_missing_qualification",
+      "actual": "accept",
+      "interpretation": "Not tested by deterministic provenance gates; independent semantic verification required."
+    },
+    {
+      "case": "FT02_negation_inversion",
+      "actual": "accept",
+      "interpretation": "Not tested by deterministic provenance gates; independent semantic verification required."
+    },
+    {
+      "case": "FT03_scope_mismatch",
+      "actual": "accept",
+      "interpretation": "Not tested by deterministic provenance gates; independent semantic verification required."
+    },
+    {
+      "case": "FT06_exception_omission",
+      "actual": "accept",
+      "interpretation": "Not tested by deterministic provenance gates; independent semantic verification required."
+    }
+  ]
+}
