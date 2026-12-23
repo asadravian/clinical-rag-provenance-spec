@@ -1,6 +1,6 @@
 # Clinical RAG Provenance Spec (`v1.0.0`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25578766.svg)](https://doi.org/10.5281/zenodo.25578766)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25578766.svg)](https://doi.org/10.5281/zenodo.25578766) [![ORCID](https://img.shields.io/badge/ORCID-0009--0004--5660--429X-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0004-5660-429X)
 
 A minimal, fail-closed specification for span-level provenance in clinical Retrieval-Augmented Generation (RAG) systems. Companion repository to the Medium essay *Deterministic Provenance in Clinical RAG: Why Citation Spans Beat Vibes*.
 
