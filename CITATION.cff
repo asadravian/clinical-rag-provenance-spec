@@ -4,6 +4,7 @@ title: "Clinical RAG Provenance Spec"
 version: 1.0.0
 date-released: 2026-12-21
 license: MIT
+doi: "10.5281/zenodo.25578766"
 abstract: "A fail-closed JSON Schema contract, grounding failure taxonomy, and 10-point evaluation checklist for span-level provenance in clinical RAG pipelines."
 authors:
   - family-names: "Asadullah"
