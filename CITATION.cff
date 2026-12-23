@@ -9,6 +9,7 @@ abstract: "A fail-closed JSON Schema contract, grounding failure taxonomy, and 1
 authors:
   - family-names: "Asadullah"
     given-names: "Muhammad"
+    orcid: "https://orcid.org/0009-0004-5660-429X"
 repository-code: "https://github.com/asadravian/clinical-rag-provenance-spec"
 keywords:
   - health informatics
