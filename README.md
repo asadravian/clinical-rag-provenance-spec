@@ -1,6 +1,14 @@
 # Clinical RAG Provenance Spec (`v1.0.0`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25578766.svg)](https://doi.org/10.5281/zenodo.25578766)
+
 A minimal, fail-closed specification for span-level provenance in clinical Retrieval-Augmented Generation (RAG) systems. Companion repository to the Medium essay *Deterministic Provenance in Clinical RAG: Why Citation Spans Beat Vibes*.
+
+## Citation
+
+The archived version 1.0.0 is available on Zenodo. Please cite it as:
+
+> Asadullah, M. (2026). *Clinical RAG Provenance Spec* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25578766
 
 ## Repository Contents
 
