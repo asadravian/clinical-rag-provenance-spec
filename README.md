@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25578766.svg)](https://doi.org/10.5281/zenodo.25578766) [![ORCID](https://img.shields.io/badge/ORCID-0009--0004--5660--429X-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0004-5660-429X)
 
-A specification and reference validator for span-level provenance in clinical Retrieval-Augmented Generation (RAG) systems. This branch contains the **v1.1.0 review draft**. The DOI identifies the published v1.0.0 archive.
+A specification and reference validator for span-level provenance in clinical Retrieval-Augmented Generation (RAG) systems. The DOI identifies the published v1.0.0 archive.
 
 ## Citation
 
@@ -35,7 +35,7 @@ The optional `unsupported_claim_leakage_rate` is self-reported and unverified. T
 
 ### Migrating from v1.0.0
 
-Set `schema_version` to `1.1.0` and load the draft schema from this checkout. The versioned schema identifier names the intended release-tag location. Update producers to emit the fixed policy flags, include numeric scores for verified claims, set the declared threshold at or above the trusted caller floor and encode offsets as integer JSON numbers. Revalidate citations in every status against the active corpus. Omit the leakage metric unless reporting it separately as self-reported. Python and CLI callers must now pass the caller-controlled floor explicitly.
+Set `schema_version` to `1.1.0` and load the versioned schema from this checkout. The versioned schema identifier names the `v1.1.0` tag location. Update producers to emit the fixed policy flags, include numeric scores for verified claims, set the declared threshold at or above the trusted caller floor and encode offsets as integer JSON numbers. Revalidate citations in every status against the active corpus. Omit the leakage metric unless reporting it separately as self-reported. Python and CLI callers must now pass the caller-controlled floor explicitly.
 
 ## Reproducible synthetic evaluation
 
@@ -43,7 +43,7 @@ Set `schema_version` to `1.1.0` and load the draft schema from this checkout. Th
 python tests/synthetic_benchmark.py
 ```
 
-The v1.1.0 draft matched **46/46 expected contract outcomes** (7 expected acceptances and 39 expected rejections). Four deliberately unsupported claims still pass the deterministic gates, including a reversed negation. A one-character exact quote also passes. These five limitation probes are reported separately. The validator checks provenance and a supplied score without computing entailment. These results establish synthetic contract behaviour.
+The v1.1.0 suite matched **47/47 expected outcomes** (7 expected acceptances and 40 expected rejections, including deeply nested JSON at the CLI). Four deliberately unsupported claims still pass the deterministic gates, including a reversed negation. A one-character exact quote also passes. These five limitation probes are reported separately. The validator checks provenance and a supplied score without computing entailment. These results establish synthetic contract behaviour.
 
 - [Evaluation method, limits and review protocol](docs/EVALUATION.md)
 - [Executable synthetic cases](tests/synthetic_benchmark.py)
