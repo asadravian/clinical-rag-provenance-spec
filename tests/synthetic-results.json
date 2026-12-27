@@ -1,8 +1,8 @@
 {
-  "suite": "synthetic-contract-v0.3",
+  "suite": "synthetic-contract-v0.4",
   "schema_version": "1.1.0",
-  "passed": 46,
-  "total": 46,
+  "passed": 47,
+  "total": 47,
   "results": [
     {
       "case": "valid_unicode_span",
@@ -278,6 +278,12 @@
       "case": "trusted_document_text_drift",
       "expected": "doc_hash",
       "actual": "doc_hash",
+      "pass": true
+    },
+    {
+      "case": "deeply_nested_json",
+      "expected": "invalid_input",
+      "actual": "invalid_input",
       "pass": true
     }
   ],
