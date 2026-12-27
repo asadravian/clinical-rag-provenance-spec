@@ -1,4 +1,4 @@
-# Synthetic contract evaluation (v1.1.0 review draft)
+# Synthetic contract evaluation (v1.1.0)
 
 This evaluation uses a fictional corpus, authored response fixtures and deterministic checks. The published v1.0.0 archive is a separate snapshot.
 
@@ -15,7 +15,7 @@ python tests/synthetic_benchmark.py
 The script prints JSON and exits nonzero when an expected contract outcome
 differs from actual behaviour. The checked-in
 [results](../tests/synthetic-results.json) were generated locally using the
-same script against the v1.1.0 draft schema and reference validator with jsonschema 4.26.0.
+same script against the v1.1.0 schema and reference validator with jsonschema 4.26.0.
 The workflow runs the script on push, pull request and manual dispatch.
 
 ## Reference validator
@@ -53,7 +53,8 @@ Draft 2020-12 schema validation runs first with format checking. The repository'
 | --- | --- | --- |
 | Expected acceptances | 7 accept | 7 accept |
 | Invalid contract fixtures | 39 reject | 39 reject |
-| Contract outcome agreement | 46 | 46 |
+| Deeply nested JSON at the CLI | Exit 2, `invalid_input` | Exit 2, `invalid_input` |
+| Outcome agreement | 47 | 47 |
 | Semantic limitation probes | Reported separately | 4 accepted |
 | One-character quote probe | Reported separately | Accepted |
 
