@@ -46,10 +46,12 @@
           "const": true
         },
         "require_exact_offsets": {
-          "type": "boolean"
+          "type": "boolean",
+          "const": true
         },
         "allow_superseded_docs": {
-          "type": "boolean"
+          "type": "boolean",
+          "const": false
         },
         "min_entailment_score": {
           "type": "number",
@@ -72,8 +74,7 @@
         "total_claims",
         "verified_claims",
         "abstained_claims",
-        "blocked_claims",
-        "unsupported_claim_leakage_rate"
+        "blocked_claims"
       ],
       "properties": {
         "total_claims": {
@@ -95,7 +96,8 @@
         "unsupported_claim_leakage_rate": {
           "type": "number",
           "minimum": 0,
-          "maximum": 1
+          "maximum": 1,
+          "description": "Optional self-reported metric. The validator checks the numeric range only and does not verify the reported rate."
         }
       }
     }
