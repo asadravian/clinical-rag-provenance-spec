@@ -1,8 +1,8 @@
 {
-  "suite": "synthetic-contract-v0.1",
-  "schema_version": "1.0.0",
-  "passed": 30,
-  "total": 30,
+  "suite": "synthetic-contract-v0.2",
+  "schema_version": "1.1.0",
+  "passed": 35,
+  "total": 35,
   "results": [
     {
       "case": "valid_unicode_span",
@@ -78,8 +78,8 @@
     },
     {
       "case": "fail_open",
-      "expected": "policy",
-      "actual": "policy",
+      "expected": "schema",
+      "actual": "schema",
       "pass": true
     },
     {
@@ -119,9 +119,27 @@
       "pass": true
     },
     {
+      "case": "null_score",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
       "case": "missing_score",
-      "expected": "score",
-      "actual": "score",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
+      "case": "nonfinite_score",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
+      "case": "legacy_schema_version",
+      "expected": "schema",
+      "actual": "schema",
       "pass": true
     },
     {
@@ -173,6 +191,12 @@
       "pass": true
     },
     {
+      "case": "empty_span_FT05",
+      "expected": "offset_bounds",
+      "actual": "offset_bounds",
+      "pass": true
+    },
+    {
       "case": "fabricated_quote_FT05",
       "expected": "quote_mismatch",
       "actual": "quote_mismatch",
@@ -182,6 +206,12 @@
       "case": "off_by_one_FT05",
       "expected": "quote_mismatch",
       "actual": "quote_mismatch",
+      "pass": true
+    },
+    {
+      "case": "trusted_document_text_drift",
+      "expected": "doc_hash",
+      "actual": "doc_hash",
       "pass": true
     }
   ],
