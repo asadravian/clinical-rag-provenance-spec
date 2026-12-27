@@ -1,7 +1,9 @@
 """Synthetic contract benchmark; no medical facts, models or patient data."""
 import copy
 import json
+import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 
@@ -147,6 +149,26 @@ CASES = [
 ]
 
 
+def deeply_nested_input_result():
+    with TemporaryDirectory() as directory:
+        response_path = Path(directory) / "response.json"
+        corpus_path = Path(directory) / "corpus.json"
+        response_path.write_text("[" * 10_000 + "0" + "]" * 10_000, encoding="utf-8")
+        corpus_path.write_text(json.dumps(DOCS), encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve().parents[1] / "validate_provenance.py"),
+             str(response_path), str(corpus_path), "--min-entailment-score", str(CALLER_MIN_SCORE)],
+            capture_output=True, text=True, timeout=10,
+        )
+        if result.returncode == 2 and not result.stderr:
+            try:
+                if json.loads(result.stdout) == {"accepted": False, "code": "invalid_input"}:
+                    return "invalid_input"
+            except ValueError:
+                pass
+        return "unexpected_cli_result"
+
+
 def run():
     results = []
     for name, expected, mutate in CASES:
@@ -159,6 +181,9 @@ def run():
     actual = validate(base(), tampered_docs, CALLER_MIN_SCORE)
     results.append({"case": "trusted_document_text_drift", "expected": "doc_hash",
                     "actual": actual, "pass": actual == "doc_hash"})
+    actual = deeply_nested_input_result()
+    results.append({"case": "deeply_nested_json", "expected": "invalid_input",
+                    "actual": actual, "pass": actual == "invalid_input"})
     passed = sum(row["pass"] for row in results)
     # These are deliberately unsupported claim texts with valid provenance.
     # Acceptance documents a limitation, NOT a positive clinical safety result.
@@ -179,7 +204,7 @@ def run():
     span_probe = {"case": "one_character_quote",
                   "actual": validate(response, DOCS, CALLER_MIN_SCORE),
                   "interpretation": "An exact one-character quote can pass without establishing support."}
-    return {"suite": "synthetic-contract-v0.3", "schema_version": "1.1.0",
+    return {"suite": "synthetic-contract-v0.4", "schema_version": "1.1.0",
             "passed": passed, "total": len(results), "results": results,
             "semantic_limitation_probes": probes, "span_limitation_probe": span_probe}
 
