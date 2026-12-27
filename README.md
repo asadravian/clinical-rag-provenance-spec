@@ -1,12 +1,12 @@
 # Clinical RAG Provenance Spec
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25578766.svg)](https://doi.org/10.5281/zenodo.25578766) [![ORCID](https://img.shields.io/badge/ORCID-0009--0004--5660--429X-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0004-5660-429X)
+[![v1.0.0 archive DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25578766.svg)](https://doi.org/10.5281/zenodo.25578766) [![ORCID](https://img.shields.io/badge/ORCID-0009--0004--5660--429X-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0004-5660-429X)
 
 A specification and reference validator for span-level provenance in clinical Retrieval-Augmented Generation (RAG) systems. The DOI identifies the published v1.0.0 archive.
 
 ## Citation
 
-The archived version 1.0.0 is available on Zenodo. Please cite it as:
+The DOI badge and citation below refer to the v1.0.0 Zenodo archive. The v1.1.0 DOI will be added once Zenodo issues it.
 
 > Asadullah, M. (2026). *Clinical RAG Provenance Spec* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25578766
 
@@ -16,7 +16,7 @@ The archived version 1.0.0 is available on Zenodo. Please cite it as:
 - `failure_taxonomy.md` — Catalog of six grounding failure modes (`FT-01` through `FT-06`) with synthetic before/after cases and fail-closed gates.
 - `eval_checklist.md` — 10-point procurement, engineering, and clinical-safety audit checklist.
 - `validate_provenance.py` — Python reference validator and CLI for deterministic provenance checks.
-- `CITATION.cff` — Published v1.0.0 citation metadata for academic, policy, and engineering references.
+- `CITATION.cff` — v1.1.0 citation metadata for academic, policy, and engineering references.
 
 ## Quick Start
 
