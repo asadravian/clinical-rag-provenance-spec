@@ -69,17 +69,23 @@ def corpus_pin(documents):
     return "sha256:" + sha(canonical)
 
 
-def validate(response, documents):
+def validate(response, documents, min_entailment_score):
     """Return a deterministic provenance result code for a candidate response.
 
     Supply an authoritative registry of active documents via a trusted channel.
-    The caller is responsible for independent semantic checks and enforcement.
+    Supply a trusted score floor in [0, 1]. The caller is responsible for
+    independent semantic checks and enforcement.
     """
+    if (isinstance(min_entailment_score, bool)
+            or not isinstance(min_entailment_score, (int, float))
+            or not 0 <= min_entailment_score <= 1):
+        raise ValueError("The caller score floor must be a finite number between 0 and 1.")
     if not VALIDATOR.is_valid(response):
         return "schema"
     policy = response["retrieval_policy"]
-    if not policy["require_exact_offsets"] or policy["allow_superseded_docs"]:
-        return "policy"
+    declared_threshold = policy["min_entailment_score"]
+    if declared_threshold < min_entailment_score:
+        return "threshold_policy"
     if response["corpus_version"] != corpus_pin(documents):
         return "corpus_pin"
     claims = response["claims"]
@@ -92,12 +98,12 @@ def validate(response, documents):
     if any(summary[k] != v for k, v in expected.items()):
         return "summary"
     for claim in claims:
-        if claim["status"] != "verified":
-            continue
-        if claim["entailment_score"] < policy["min_entailment_score"]:
-            return "score"
-        if claim.get("abstention_reason") is not None:
-            return "contradictory_status"
+        if claim["status"] == "verified":
+            score = claim["entailment_score"]
+            if score < min_entailment_score or score < declared_threshold:
+                return "score"
+            if claim.get("abstention_reason") is not None:
+                return "contradictory_status"
         for citation in claim["citations"]:
             doc = documents.get(citation["doc_id"])
             if doc is None:
@@ -107,6 +113,8 @@ def validate(response, documents):
             if sha(doc["text"]) != citation["doc_sha256"]:
                 return "doc_hash"
             start, end = citation["char_start"], citation["char_end"]
+            if not isinstance(start, int) or not isinstance(end, int):
+                return "offset_type"
             if not (0 <= start < end <= len(doc["text"])):
                 return "offset_bounds"
             if doc["text"][start:end] != citation["exact_quote"]:
@@ -136,9 +144,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("response", type=Path, help="Candidate response JSON")
     parser.add_argument("corpus", type=Path, help="Trusted active document registry JSON")
+    parser.add_argument("--min-entailment-score", type=float, required=True,
+                        help="Minimum supplied score set by the caller (0 to 1)")
     args = parser.parse_args()
     try:
-        result = validate(read_json(args.response), read_json(args.corpus))
+        result = validate(read_json(args.response), read_json(args.corpus), args.min_entailment_score)
     except (OSError, ValueError):
         print(json.dumps({"accepted": False, "code": "invalid_input"}))
         return 2
