@@ -149,7 +149,7 @@ def main():
     args = parser.parse_args()
     try:
         result = validate(read_json(args.response), read_json(args.corpus), args.min_entailment_score)
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         print(json.dumps({"accepted": False, "code": "invalid_input"}))
         return 2
     accepted = result == "accept"
