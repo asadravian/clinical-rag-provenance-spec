@@ -1,9 +1,6 @@
-# Synthetic contract evaluation (development branch, suite v0.1)
+# Synthetic contract evaluation (v1.1.0 review draft)
 
-This companion evaluation targets the existing v1.0.0 specification; it is
-not part of the archived Zenodo v1.0.0 release. It does not run an LLM,
-retriever, medical knowledge base or real patient records. It is an
-illustrative, strict fixture profile and not a production verifier.
+This evaluation uses a fictional corpus, authored response fixtures and deterministic checks. The published v1.0.0 archive is a separate snapshot.
 
 ## Reproduce
 
@@ -18,30 +15,45 @@ python tests/synthetic_benchmark.py
 The script prints JSON and exits nonzero when an expected contract outcome
 differs from actual behaviour. The checked-in
 [results](../tests/synthetic-results.json) were generated locally using the
-same script against the unchanged v1.0.0 schema with jsonschema 4.26.0.
+same script against the v1.1.0 draft schema and reference validator with jsonschema 4.26.0.
 The workflow runs the script on push, pull request and manual dispatch.
+
+## Reference validator
+
+From the repository root, run `python validate_provenance.py response.json trusted-corpus.json`. The Python entry point is `validate(response, documents)`, with result codes equivalent to the CLI. The caller must make rejection or failure block delivery of the candidate output.
+
+The corpus JSON is a mapping from stable document IDs to objects containing `text`, `doc_version`, `effective_date`, `section_path` and `doc_sha256`. Supply it from a trusted deployment source outside the model's control, with only active versions. The corpus pin is SHA-256 over the four metadata fields per document ID, serialized as ASCII-escaped JSON with sorted keys and compact separators. The cited document hash is SHA-256 of the exact UTF-8 text. The validator compares citations with that registry. It treats registry selection, source currency and the supplied entailment score and threshold as caller responsibilities. A deployment must set its own threshold and independently verify semantic support before displaying claims.
+
+Create runnable synthetic inputs in a temporary directory:
+
+```sh
+python - <<'PYTHON'
+import json
+import runpy
+import tempfile
+from pathlib import Path
+
+fixture = runpy.run_path("tests/synthetic_benchmark.py")
+directory = Path(tempfile.mkdtemp(prefix="provenance-demo-"))
+(directory / "response.json").write_text(json.dumps(fixture["base"]()), encoding="utf-8")
+(directory / "corpus.json").write_text(json.dumps(fixture["DOCS"]), encoding="utf-8")
+print(directory)
+PYTHON
+```
+
+Pass the two printed-directory paths to the CLI. Expect `{"accepted": true, "code": "accept"}`. Set `char_end` equal to `char_start` on a verified citation and rerun. Expect `offset_bounds` and exit code 1.
 
 ## Method
 
-A fixed fictional source containing a Unicode character is used to construct
-a SHA-256-pinned manifest. The response is mutated one field at a time (except
-the explicit abstention, blocked and duplicate-claim fixtures). Draft 2020-12
-schema validation runs before the fixture runtime gates. Date-time checking
-uses a strict explicit-offset profile that excludes leap seconds. Offsets are
-zero-based Unicode code-point indices into the exact UTF-8-decoded text,
-with an exclusive end. No text normalisation is applied. The strict fixture
-gates require the active pin, fail-closed policy, a supplied score meeting
-the threshold, matching document metadata, bounds, exact quote and internally
-consistent summary counts. These checks extend schema shape validation and
-are illustrative; the schema does not itself enforce all of them.
+Draft 2020-12 schema validation runs first with format checking. The repository's explicit-offset timestamp profile excludes leap seconds. Offsets are zero-based Unicode code-point indices into the UTF-8-decoded text with an exclusive end. The validator compares the exact text as supplied, including whitespace, with no normalisation. The schema enforces the fail-closed flag and required score for verified claims. Runtime checks enforce the remaining strict policy, corpus pin, unique claim IDs, consistent counts, supplied score threshold, document metadata and hashes, ordered bounds and exact quotes on verified citations.
 
 ## Observed local results
 
 | Group | Expected | Observed |
 | --- | --- | --- |
 | Valid fixtures | 3 accept | 3 accept |
-| Invalid contract fixtures | 27 reject | 27 reject |
-| Contract outcome agreement | 30 | 30 |
+| Invalid contract fixtures | 32 reject | 32 reject |
+| Contract outcome agreement | 35 | 35 |
 | Semantic limitation probes | Not part of the pass metric | 4 accepted |
 
 These figures describe one deterministic synthetic suite, not model or clinical
