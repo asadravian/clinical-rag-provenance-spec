@@ -24,16 +24,18 @@ Install the pinned Python dependency and run the reference validator against a c
 
 ```sh
 python -m pip install -r requirements-dev.txt
-python validate_provenance.py response.json trusted-corpus.json
+python validate_provenance.py response.json trusted-corpus.json --min-entailment-score "$TRUSTED_SCORE_FLOOR"
 ```
 
-The validator returns one JSON result and exits with code 0 for structural and provenance acceptance, 1 for rejection or 2 for unreadable or invalid input. See the [input contract and reproducible examples](docs/EVALUATION.md#reference-validator).
+Set `TRUSTED_SCORE_FLOOR` from trusted deployment configuration. The validator requires this value and supplies no default. It returns one JSON result and exits with code 0 for structural and provenance acceptance, 1 for rejection or 2 for invalid input. Invalid CLI arguments also exit with code 2. See the [input contract and reproducible examples](docs/EVALUATION.md#reference-validator).
 
-Draft 2020-12 schema validation requires `fail_closed: true` and a numeric `entailment_score` for every `verified` claim. The reference validator checks the document and corpus pins, exact quote, ordered in-bounds offsets, claim counts and supplied score threshold. Apply independent semantic verification and abstain or block the response when any required gate fails before displaying a clinical claim.
+The schema fixes the policy flags at `fail_closed: true`, `require_exact_offsets: true` and `allow_superseded_docs: false`. Every verified claim needs a numeric score. The validator rejects a declared threshold below the caller's floor and applies both thresholds to verified claims. It checks every supplied citation, including citations on blocked and abstained claims. Integer-valued floats such as `14.0` are rejected as offsets by the Python validator.
+
+The optional `unsupported_claim_leakage_rate` is self-reported and unverified. The validator checks its numeric range only. Apply independent semantic verification before displaying clinical claims and block delivery when a required gate fails.
 
 ### Migrating from v1.0.0
 
-The v1.1.0 draft uses `schema_version: "1.1.0"` and a versioned schema identifier. Producers must provide the required policy and verified-claim score and revalidate against the active corpus. A version-field edit alone cannot establish conformance. The schema identifier names the intended release-tag location. The draft schema can be loaded from this checkout.
+Set `schema_version` to `1.1.0` and load the draft schema from this checkout. The versioned schema identifier names the intended release-tag location. Update producers to emit the fixed policy flags, include numeric scores for verified claims, set the declared threshold at or above the trusted caller floor and encode offsets as integer JSON numbers. Revalidate citations in every status against the active corpus. Omit the leakage metric unless reporting it separately as self-reported. Python and CLI callers must now pass the caller-controlled floor explicitly.
 
 ## Reproducible synthetic evaluation
 
@@ -41,7 +43,7 @@ The v1.1.0 draft uses `schema_version: "1.1.0"` and a versioned schema identifie
 python tests/synthetic_benchmark.py
 ```
 
-The v1.1.0 draft matched **35/35 expected contract outcomes** (3 accepted valid fixtures and 32 rejected invalid fixtures). Four deliberately unsupported claims still pass the deterministic gates, including a reversed negation. The validator checks provenance and a supplied score without computing entailment. These results establish synthetic contract behaviour.
+The v1.1.0 draft matched **46/46 expected contract outcomes** (7 expected acceptances and 39 expected rejections). Four deliberately unsupported claims still pass the deterministic gates, including a reversed negation. A one-character exact quote also passes. These five limitation probes are reported separately. The validator checks provenance and a supplied score without computing entailment. These results establish synthetic contract behaviour.
 
 - [Evaluation method, limits and review protocol](docs/EVALUATION.md)
 - [Executable synthetic cases](tests/synthetic_benchmark.py)
