@@ -1,8 +1,8 @@
 {
-  "suite": "synthetic-contract-v0.1",
-  "schema_version": "1.0.0",
-  "passed": 30,
-  "total": 30,
+  "suite": "synthetic-contract-v0.4",
+  "schema_version": "1.1.0",
+  "passed": 47,
+  "total": 47,
   "results": [
     {
       "case": "valid_unicode_span",
@@ -20,6 +20,72 @@
       "case": "valid_blocked",
       "expected": "accept",
       "actual": "accept",
+      "pass": true
+    },
+    {
+      "case": "valid_blocked_citation",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true
+    },
+    {
+      "case": "valid_abstained_citation",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true
+    },
+    {
+      "case": "fabricated_blocked_quote",
+      "expected": "quote_mismatch",
+      "actual": "quote_mismatch",
+      "pass": true
+    },
+    {
+      "case": "fabricated_abstained_quote",
+      "expected": "quote_mismatch",
+      "actual": "quote_mismatch",
+      "pass": true
+    },
+    {
+      "case": "zero_policy_and_score",
+      "expected": "threshold_policy",
+      "actual": "threshold_policy",
+      "pass": true
+    },
+    {
+      "case": "higher_declared_threshold",
+      "expected": "score",
+      "actual": "score",
+      "pass": true
+    },
+    {
+      "case": "float_start_offset",
+      "expected": "offset_type",
+      "actual": "offset_type",
+      "pass": true
+    },
+    {
+      "case": "float_end_offset",
+      "expected": "offset_type",
+      "actual": "offset_type",
+      "pass": true
+    },
+    {
+      "case": "missing_leakage_metric",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true
+    },
+    {
+      "case": "unverified_leakage_metric",
+      "expected": "accept",
+      "actual": "accept",
+      "pass": true
+    },
+    {
+      "case": "out_of_range_leakage_metric",
+      "expected": "schema",
+      "actual": "schema",
       "pass": true
     },
     {
@@ -78,20 +144,20 @@
     },
     {
       "case": "fail_open",
-      "expected": "policy",
-      "actual": "policy",
+      "expected": "schema",
+      "actual": "schema",
       "pass": true
     },
     {
       "case": "loose_offsets",
-      "expected": "policy",
-      "actual": "policy",
+      "expected": "schema",
+      "actual": "schema",
       "pass": true
     },
     {
       "case": "allow_stale",
-      "expected": "policy",
-      "actual": "policy",
+      "expected": "schema",
+      "actual": "schema",
       "pass": true
     },
     {
@@ -119,9 +185,27 @@
       "pass": true
     },
     {
+      "case": "null_score",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
       "case": "missing_score",
-      "expected": "score",
-      "actual": "score",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
+      "case": "nonfinite_score",
+      "expected": "schema",
+      "actual": "schema",
+      "pass": true
+    },
+    {
+      "case": "legacy_schema_version",
+      "expected": "schema",
+      "actual": "schema",
       "pass": true
     },
     {
@@ -173,6 +257,12 @@
       "pass": true
     },
     {
+      "case": "empty_span_FT05",
+      "expected": "offset_bounds",
+      "actual": "offset_bounds",
+      "pass": true
+    },
+    {
       "case": "fabricated_quote_FT05",
       "expected": "quote_mismatch",
       "actual": "quote_mismatch",
@@ -182,6 +272,18 @@
       "case": "off_by_one_FT05",
       "expected": "quote_mismatch",
       "actual": "quote_mismatch",
+      "pass": true
+    },
+    {
+      "case": "trusted_document_text_drift",
+      "expected": "doc_hash",
+      "actual": "doc_hash",
+      "pass": true
+    },
+    {
+      "case": "deeply_nested_json",
+      "expected": "invalid_input",
+      "actual": "invalid_input",
       "pass": true
     }
   ],
@@ -206,5 +308,10 @@
       "actual": "accept",
       "interpretation": "Not tested by deterministic provenance gates; independent semantic verification required."
     }
-  ]
+  ],
+  "span_limitation_probe": {
+    "case": "one_character_quote",
+    "actual": "accept",
+    "interpretation": "An exact one-character quote can pass without establishing support."
+  }
 }
