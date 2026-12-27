@@ -19,6 +19,7 @@ DOCS = {"doc-A": {
 MANIFEST = {key: {k: v for k, v in doc.items() if k != "text"}
             for key, doc in DOCS.items()}
 PIN = corpus_pin(DOCS)
+CALLER_MIN_SCORE = 0.8  # Synthetic test value, not a clinical recommendation.
 
 
 def base():
@@ -73,6 +74,27 @@ def duplicate(obj):
     obj["summary"].update(total_claims=2, verified_claims=2)
 
 
+def zero_policy_and_score(obj):
+    obj["retrieval_policy"]["min_entailment_score"] = 0
+    obj["claims"][0]["entailment_score"] = 0
+
+
+def with_citation(status_mutation, quote=None):
+    def mutate(obj):
+        citation = obj["claims"][0]["citations"][0]
+        status_mutation(obj)
+        obj["claims"][0]["citations"] = [citation]
+        if quote is not None:
+            citation["exact_quote"] = quote
+    return mutate
+
+
+def one_character_quote(obj):
+    citation = obj["claims"][0]["citations"][0]
+    start = citation["char_start"]
+    citation.update(char_end=start + 1, exact_quote=TEXT[start:start + 1])
+
+
 C = ("claims", 0)
 S = C + ("citations", 0)
 P = ("retrieval_policy",)
@@ -80,6 +102,17 @@ CASES = [
     ("valid_unicode_span", "accept", lambda _: None),
     ("valid_abstention", "accept", abstain),
     ("valid_blocked", "accept", blocked),
+    ("valid_blocked_citation", "accept", with_citation(blocked)),
+    ("valid_abstained_citation", "accept", with_citation(abstain)),
+    ("fabricated_blocked_quote", "quote_mismatch", with_citation(blocked, "invented quote")),
+    ("fabricated_abstained_quote", "quote_mismatch", with_citation(abstain, "invented quote")),
+    ("zero_policy_and_score", "threshold_policy", zero_policy_and_score),
+    ("higher_declared_threshold", "score", change(P + ("min_entailment_score",), 0.99)),
+    ("float_start_offset", "offset_type", change(S + ("char_start",), 14.0)),
+    ("float_end_offset", "offset_type", change(S + ("char_end",), float(len(TEXT)))),
+    ("missing_leakage_metric", "accept", lambda x: x["summary"].pop("unsupported_claim_leakage_rate")),
+    ("unverified_leakage_metric", "accept", change(("summary", "unsupported_claim_leakage_rate"), 1)),
+    ("out_of_range_leakage_metric", "schema", change(("summary", "unsupported_claim_leakage_rate"), 1.01)),
     ("missing_response_id", "schema", lambda x: x.pop("response_id")),
     ("invalid_uuid", "schema", change(("response_id",), "not-a-uuid")),
     ("invalid_timestamp", "schema", change(("generated_at",), "2026-99-99")),
@@ -90,8 +123,8 @@ CASES = [
     ("invalid_hash_format", "schema", change(S + ("doc_sha256",), "bad")),
     ("bad_policy_range", "schema", change(P + ("min_entailment_score",), 1.1)),
     ("fail_open", "schema", change(P + ("fail_closed",), False)),
-    ("loose_offsets", "policy", change(P + ("require_exact_offsets",), False)),
-    ("allow_stale", "policy", change(P + ("allow_superseded_docs",), True)),
+    ("loose_offsets", "schema", change(P + ("require_exact_offsets",), False)),
+    ("allow_stale", "schema", change(P + ("allow_superseded_docs",), True)),
     ("wrong_corpus_pin", "corpus_pin", change(("corpus_version",), "sha256:" + "0" * 64)),
     ("duplicate_claim", "duplicate_claim", duplicate),
     ("inconsistent_summary", "summary", change(("summary", "total_claims"), 2)),
@@ -119,11 +152,11 @@ def run():
     for name, expected, mutate in CASES:
         response = base()
         mutate(response)
-        actual = validate(response, DOCS)
+        actual = validate(response, DOCS, CALLER_MIN_SCORE)
         results.append({"case": name, "expected": expected, "actual": actual, "pass": actual == expected})
     tampered_docs = copy.deepcopy(DOCS)
     tampered_docs["doc-A"]["text"] += " Changed."
-    actual = validate(base(), tampered_docs)
+    actual = validate(base(), tampered_docs, CALLER_MIN_SCORE)
     results.append({"case": "trusted_document_text_drift", "expected": "doc_hash",
                     "actual": actual, "pass": actual == "doc_hash"})
     passed = sum(row["pass"] for row in results)
@@ -138,12 +171,17 @@ def run():
     ]:
         response = base()
         response["claims"][0]["text"] = text
-        actual = validate(response, DOCS)
+        actual = validate(response, DOCS, CALLER_MIN_SCORE)
         probes.append({"case": name, "actual": actual, "interpretation":
                        "Not tested by deterministic provenance gates; independent semantic verification required."})
-    return {"suite": "synthetic-contract-v0.2", "schema_version": "1.1.0",
+    response = base()
+    one_character_quote(response)
+    span_probe = {"case": "one_character_quote",
+                  "actual": validate(response, DOCS, CALLER_MIN_SCORE),
+                  "interpretation": "An exact one-character quote can pass without establishing support."}
+    return {"suite": "synthetic-contract-v0.3", "schema_version": "1.1.0",
             "passed": passed, "total": len(results), "results": results,
-            "semantic_limitation_probes": probes}
+            "semantic_limitation_probes": probes, "span_limitation_probe": span_probe}
 
 
 if __name__ == "__main__":
