@@ -1,14 +1,16 @@
 # Clinical RAG Provenance Spec
 
-[![v1.0.0 archive DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25578766.svg)](https://doi.org/10.5281/zenodo.25578766) [![ORCID](https://img.shields.io/badge/ORCID-0009--0004--5660--429X-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0004-5660-429X)
+[![DOI (all versions)](https://zenodo.org/badge/DOI/10.5281/zenodo.25578765.svg)](https://doi.org/10.5281/zenodo.25578765) [![ORCID](https://img.shields.io/badge/ORCID-0009--0004--5660--429X-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0004-5660-429X)
 
-A specification and reference validator for span-level provenance in clinical Retrieval-Augmented Generation (RAG) systems. The DOI identifies the published v1.0.0 archive.
+A specification and reference validator for span-level provenance in clinical Retrieval-Augmented Generation (RAG) systems. The DOI badge links to the latest archived version.
 
 ## Citation
 
-The DOI badge and citation below refer to the v1.0.0 Zenodo archive. The v1.1.0 DOI will be added once Zenodo issues it.
+Version 1.1.0 is archived on Zenodo. Please cite it as:
 
-> Asadullah, M. (2026). *Clinical RAG Provenance Spec* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25578766
+> Asadullah, M. (2026). *Clinical RAG Provenance Spec* (Version 1.1.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25696155](https://doi.org/10.5281/zenodo.25696155)
+
+The earlier v1.0.0 archive remains available at [https://doi.org/10.5281/zenodo.25578766](https://doi.org/10.5281/zenodo.25578766).
 
 ## Repository Contents
 
