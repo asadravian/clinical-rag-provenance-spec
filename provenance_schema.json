@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/schemas/clinical-rag-provenance.v1.json",
+  "$id": "https://raw.githubusercontent.com/asadravian/clinical-rag-provenance-spec/v1.1.0/provenance_schema.json",
   "title": "ClinicalRAGProvenanceResponse",
   "description": "Deterministic span-level provenance contract for clinical RAG outputs with fail-closed abstention support.",
   "type": "object",
@@ -17,7 +17,7 @@
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "response_id": {
       "type": "string",
@@ -42,7 +42,8 @@
       ],
       "properties": {
         "fail_closed": {
-          "type": "boolean"
+          "type": "boolean",
+          "const": true
         },
         "require_exact_offsets": {
           "type": "boolean"
@@ -168,8 +169,14 @@
             "properties": {
               "citations": {
                 "minItems": 1
+              },
+              "entailment_score": {
+                "type": "number"
               }
-            }
+            },
+            "required": [
+              "entailment_score"
+            ]
           }
         },
         {
